@@ -1,0 +1,64 @@
+{
+  "organization": "АО «Региональные тепловые сети»",
+  "object_name": "Автоматизированная информационная система кадрового и документооборота (АИС СЭД)",
+  "object_type": "Информационная система (ИС)",
+  "sphere": "Энергетика (административный контур)",
+  "description": "Офисная информационная система с резервированием, не связанная с управлением технологическим оборудованием.",
+  "nodes": [
+    {
+      "id": "srv_app_1",
+      "name": "Сервер СЭД (основной)",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 4,
+      "description": "Виртуальная машина сервера документооборота"
+    },
+    {
+      "id": "srv_app_2",
+      "name": "Сервер СЭД (резервный)",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 4,
+      "description": "Резервная ВМ сервера документооборота"
+    },
+    {
+      "id": "srv_storage",
+      "name": "Файловое хранилище NAS",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 6,
+      "description": "Архив отсканированных договоров и приказов"
+    },
+    {
+      "id": "cl_sed",
+      "name": "Отказоустойчивый сервис СЭД",
+      "layer": "service",
+      "dependency_mode": "AND",
+      "description": "Веб-портал СЭД (отказ только при падении обоих серверов)"
+    },
+    {
+      "id": "svc_archive",
+      "name": "Служба электронного архива",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Доступ к файловому хранилищу документов"
+    },
+    {
+      "id": "proc_hr_docs",
+      "name": "Внутреннее согласование приказов и договоров",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Административный документооборот без влияния на подачу тепла",
+      "impacts": {
+        "org_income_loss_pct": 0.4
+      }
+    }
+  ],
+  "edges": [
+    {"source": "srv_app_1", "target": "cl_sed"},
+    {"source": "srv_app_2", "target": "cl_sed"},
+    {"source": "srv_storage", "target": "svc_archive"},
+    {"source": "cl_sed", "target": "proc_hr_docs"},
+    {"source": "svc_archive", "target": "proc_hr_docs"}
+  ]
+}

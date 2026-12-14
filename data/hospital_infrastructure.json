@@ -1,0 +1,153 @@
+{
+  "organization": "ГБУЗ «Городская клиническая больница № 1»",
+  "object_name": "Информационная система медицинской организации (ИС МО «МедКлиник»)",
+  "object_type": "Информационная система (ИС)",
+  "sphere": "Здравоохранение",
+  "description": "Инфраструктура многопрофильного стационара: МИС, кластер СУБД, телемедицина и АСУ ТП кислородной станции.",
+  "nodes": [
+    {
+      "id": "srv_mis_1",
+      "name": "Сервер приложений МИС №1",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 4,
+      "description": "Основной узел веб-приложений МИС (в составе кластера)"
+    },
+    {
+      "id": "srv_mis_2",
+      "name": "Сервер приложений МИС №2",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 4,
+      "description": "Резервный узел веб-приложений МИС (в составе кластера)"
+    },
+    {
+      "id": "srv_db_1",
+      "name": "Сервер СУБД PostgreSQL (Master)",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 6,
+      "description": "Основной сервер базы данных электронных медкарт"
+    },
+    {
+      "id": "srv_db_2",
+      "name": "Сервер СУБД PostgreSQL (Replica)",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 6,
+      "description": "Синхронная реплика базы данных"
+    },
+    {
+      "id": "sw_core",
+      "name": "Коммутатор ядра ЛВС",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 12,
+      "description": "Единый магистральный коммутатор (без резервирования)"
+    },
+    {
+      "id": "plc_oxygen",
+      "name": "ПЛК кислородной станции",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 8,
+      "description": "Программируемый логический контроллер подачи мед. кислорода"
+    },
+    {
+      "id": "fw_edge",
+      "name": "Межсетевой экран периметра",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 5,
+      "description": "Шлюз внешнего доступа для телемедицины и портала записи"
+    },
+    {
+      "id": "cl_mis",
+      "name": "Кластер приложений МИС",
+      "layer": "service",
+      "dependency_mode": "AND",
+      "description": "Отказоустойчивый пул серверов МИС (отказ только при падении обоих узлов)"
+    },
+    {
+      "id": "cl_db",
+      "name": "Кластер СУБД медкарт",
+      "layer": "service",
+      "dependency_mode": "AND",
+      "description": "Отказоустойчивый кластер БД (отказ только при падении Master и Replica)"
+    },
+    {
+      "id": "svc_mis",
+      "name": "Сервис электронной истории болезни",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Ключевой прикладной сервис стационара"
+    },
+    {
+      "id": "svc_oxygen",
+      "name": "АСУ ТП распределения кислорода",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Диспетчеризация и управление давлением кислорода в палатах"
+    },
+    {
+      "id": "svc_portal",
+      "name": "Портал записи и телемедицины",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Внешний сервис записи пациентов на прием"
+    },
+    {
+      "id": "proc_reanim",
+      "name": "Обеспечение пациентов мед. кислородом",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Жизненно важный процесс в реанимации и операционных",
+      "impacts": {
+        "life_health_people": 540,
+        "org_income_loss_pct": 8.0
+      }
+    },
+    {
+      "id": "proc_treatment",
+      "name": "Назначение лечения и доступ к ЭМК",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Диагностика и ведение пациентов в отделениях стационара",
+      "impacts": {
+        "life_health_people": 120,
+        "org_income_loss_pct": 8.0,
+        "gov_service_downtime_hours": 4
+      },
+      "hourly_impacts": {
+        "org_income_loss_pct": 1.0
+      }
+    },
+    {
+      "id": "proc_booking",
+      "name": "Электронная запись на амбулаторный прием",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Предоставление государственной услуги записи к врачу",
+      "impacts": {
+        "gov_service_downtime_hours": 5,
+        "org_income_loss_pct": 1.5
+      }
+    }
+  ],
+  "edges": [
+    {"source": "srv_mis_1", "target": "cl_mis"},
+    {"source": "srv_mis_2", "target": "cl_mis"},
+    {"source": "srv_db_1", "target": "cl_db"},
+    {"source": "srv_db_2", "target": "cl_db"},
+    {"source": "cl_mis", "target": "svc_mis"},
+    {"source": "cl_db", "target": "svc_mis"},
+    {"source": "sw_core", "target": "svc_mis"},
+    {"source": "plc_oxygen", "target": "svc_oxygen"},
+    {"source": "sw_core", "target": "svc_oxygen"},
+    {"source": "svc_mis", "target": "svc_portal"},
+    {"source": "fw_edge", "target": "svc_portal"},
+    {"source": "svc_oxygen", "target": "proc_reanim"},
+    {"source": "svc_mis", "target": "proc_treatment"},
+    {"source": "svc_portal", "target": "proc_booking"}
+  ]
+}

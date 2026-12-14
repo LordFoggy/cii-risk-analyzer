@@ -1,0 +1,18 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Кэш Python и тестов
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,159 @@
+{
+  "organization": "ПАО «Региональные электрические сети»",
+  "object_name": "АСУ ТП цифровой подстанции 110/10 кВ «Западная»",
+  "object_type": "Автоматизированная система управления (АСУ ТП)",
+  "sphere": "Электроэнергетика (ТЭК)",
+  "description": "Промышленная АСУ ТП подстанции: кворумный кластер SCADA (2 из 3), кольцо МЭК 61850, шлюз телемеханики, ПЛК охлаждения трансформаторов и АРМ диспетчера.",
+  "nodes": [
+    {
+      "id": "scada_1",
+      "name": "Сервер SCADA №1",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 3,
+      "description": "Первый узел кластера оперативно-информационного комплекса SCADA"
+    },
+    {
+      "id": "scada_2",
+      "name": "Сервер SCADA №2",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 3,
+      "description": "Второй узел кластера SCADA"
+    },
+    {
+      "id": "scada_3",
+      "name": "Сервер SCADA №3",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 3,
+      "description": "Третий узел кластера SCADA (для работы требуется минимум 2 из 3)"
+    },
+    {
+      "id": "sw_ind_1",
+      "name": "Пром. коммутатор МЭК 61850 №1",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 6,
+      "description": "Первый коммутатор резервированного оптического кольца"
+    },
+    {
+      "id": "sw_ind_2",
+      "name": "Пром. коммутатор МЭК 61850 №2",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 6,
+      "description": "Второй коммутатор резервированного оптического кольца"
+    },
+    {
+      "id": "gateway_tele",
+      "name": "Шлюз телемеханики МЭК-104",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 10,
+      "description": "Шлюз связи с диспетчерским центром и управления выключателями (без резерва)"
+    },
+    {
+      "id": "plc_cooling",
+      "name": "ПЛК охлаждения трансформаторов",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 8,
+      "description": "Контроллер автоматики масляного охлаждения и пожаротушения силовых трансформаторов"
+    },
+    {
+      "id": "arm_operator",
+      "name": "АРМ оперативного диспетчера",
+      "layer": "asset",
+      "dependency_mode": "OR",
+      "recovery_hours": 3,
+      "description": "Рабочая станция ведения суточных ведомостей и журналов"
+    },
+    {
+      "id": "cl_scada",
+      "name": "Кворумный кластер SCADA",
+      "layer": "service",
+      "dependency_mode": "THRESHOLD",
+      "failure_threshold": 2,
+      "description": "Требуется минимум 2 рабочих сервера из 3 (отказ при падении >= 2 узлов)"
+    },
+    {
+      "id": "cl_net",
+      "name": "Оптическое кольцо МЭК 61850",
+      "layer": "service",
+      "dependency_mode": "AND",
+      "description": "Резервированная промышленная сеть шины станции"
+    },
+    {
+      "id": "svc_telecontrol",
+      "name": "Сервис телеуправления фидерами",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Передача команд включения/отключения высоковольтных линий"
+    },
+    {
+      "id": "svc_cooling",
+      "name": "АСУ охлаждения и защиты масла",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Поддержание теплового режима силовых трансформаторов"
+    },
+    {
+      "id": "svc_logging",
+      "name": "Сервис коммерческого учета и журналов",
+      "layer": "service",
+      "dependency_mode": "OR",
+      "description": "Сбор телеметрии и формирование отчетов по отпуску энергии"
+    },
+    {
+      "id": "proc_power_supply",
+      "name": "Электроснабжение потребителей района",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Бесперебойная передача электроэнергии жилому сектору и предприятиям",
+      "impacts": {
+        "vital_population_k": 180,
+        "org_income_loss_pct": 12.5
+      }
+    },
+    {
+      "id": "proc_transformer_safety",
+      "name": "Предотвращение аварии и разлива масла",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Экологическая и пожарная безопасность маслонаполненного оборудования",
+      "impacts": {
+        "eco_zone_level": 2,
+        "org_income_loss_pct": 11.0
+      }
+    },
+    {
+      "id": "proc_dispatch_log",
+      "name": "Оперативный учет и диспетчеризация",
+      "layer": "process",
+      "dependency_mode": "OR",
+      "description": "Ведение журналов переключений и биллинговых показаний (почасовой ущерб 1%/ч)",
+      "impacts": {},
+      "hourly_impacts": {
+        "org_income_loss_pct": 1.0
+      }
+    }
+  ],
+  "edges": [
+    {"source": "scada_1", "target": "cl_scada"},
+    {"source": "scada_2", "target": "cl_scada"},
+    {"source": "scada_3", "target": "cl_scada"},
+    {"source": "sw_ind_1", "target": "cl_net"},
+    {"source": "sw_ind_2", "target": "cl_net"},
+    {"source": "cl_scada", "target": "svc_telecontrol"},
+    {"source": "cl_net", "target": "svc_telecontrol"},
+    {"source": "gateway_tele", "target": "svc_telecontrol"},
+    {"source": "cl_net", "target": "svc_cooling"},
+    {"source": "plc_cooling", "target": "svc_cooling"},
+    {"source": "cl_scada", "target": "svc_logging"},
+    {"source": "arm_operator", "target": "svc_logging"},
+    {"source": "svc_telecontrol", "target": "proc_power_supply"},
+    {"source": "svc_cooling", "target": "proc_transformer_safety"},
+    {"source": "svc_logging", "target": "proc_dispatch_log"}
+  ]
+}

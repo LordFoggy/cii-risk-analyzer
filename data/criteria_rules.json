@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "document": "Постановление Правительства РФ от 08.02.2018 № 127 (в ред. изменений)",
+    "title": "Перечень показателей критериев значимости объектов КИИ и их значений"
+  },
+  "criteria": [
+    {
+      "id": "life_health_people",
+      "code": "П. 1",
+      "group": "Социальная значимость",
+      "name": "Причинение ущерба жизни и здоровью людей",
+      "unit": "чел.",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 1, "max": 50, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 50, "max": 500, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 500, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "vital_population_k",
+      "code": "П. 2б",
+      "group": "Социальная значимость",
+      "name": "Нарушение функционирования объектов жизнеобеспечения (население)",
+      "unit": "тыс. чел.",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 50, "max": 1000, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 1000, "max": 5000, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 5000, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "transport_passengers_k",
+      "code": "П. 3а",
+      "group": "Социальная значимость",
+      "name": "Прекращение или нарушение перевозок пассажиров",
+      "unit": "тыс. чел./год",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 100, "max": 1000, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 1000, "max": 10000, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 10000, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "telecom_subscribers_k",
+      "code": "П. 4",
+      "group": "Социальная значимость",
+      "name": "Нарушение функционирования сети связи (абоненты)",
+      "unit": "тыс. чел.",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 50, "max": 1000, "inclusive_min": true, "inclusive_max": false},
+      "cat2": {"min": 1000, "max": 5000, "inclusive_min": true, "inclusive_max": false},
+      "cat1": {"min": 5000, "max": null, "inclusive_min": true, "inclusive_max": false}
+    },
+    {
+      "id": "gov_service_downtime_hours",
+      "code": "П. 5",
+      "group": "Социальная значимость",
+      "name": "Отсутствие доступа к государственной услуге",
+      "unit": "час.",
+      "agg": "max",
+      "type": "numeric",
+      "cat3": {"min": 4, "max": 12, "inclusive_min": true, "inclusive_max": false},
+      "cat2": {"min": 12, "max": 24, "inclusive_min": true, "inclusive_max": false},
+      "cat1": {"min": 24, "max": null, "inclusive_min": true, "inclusive_max": false}
+    },
+    {
+      "id": "gov_bodies_level",
+      "code": "П. 6",
+      "group": "Политическая значимость",
+      "name": "Нарушение взаимодействия органов государственной власти",
+      "unit": "уровень (1-3)",
+      "agg": "max",
+      "type": "numeric",
+      "cat3": {"min": 1, "max": 1, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 2, "max": 2, "inclusive_min": true, "inclusive_max": true},
+      "cat1": {"min": 3, "max": null, "inclusive_min": true, "inclusive_max": false}
+    },
+    {
+      "id": "gov_interaction_hours",
+      "code": "П. 7",
+      "group": "Политическая значимость",
+      "name": "Нарушение взаимодействия ОГВ с гражданами и организациями",
+      "unit": "час.",
+      "agg": "max",
+      "type": "numeric",
+      "cat3": {"min": 6, "max": 24, "inclusive_min": true, "inclusive_max": false},
+      "cat2": {"min": 24, "max": 72, "inclusive_min": true, "inclusive_max": false},
+      "cat1": {"min": 72, "max": null, "inclusive_min": true, "inclusive_max": false}
+    },
+    {
+      "id": "org_income_loss_pct",
+      "code": "П. 8",
+      "group": "Экономическая значимость",
+      "name": "Ущерб субъекту КИИ (снижение годового дохода)",
+      "unit": "%",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 1, "max": 10, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 10, "max": 20, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 20, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "budget_loss_pct",
+      "code": "П. 9",
+      "group": "Экономическая значимость",
+      "name": "Ущерб бюджету РФ или субъекта РФ (снижение отчислений)",
+      "unit": "%",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 0.001, "max": 0.05, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 0.05, "max": 0.1, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 0.1, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "payment_ops_million",
+      "code": "П. 10",
+      "group": "Экономическая значимость",
+      "name": "Нарушение проведения операций по банковским счетам/платежам",
+      "unit": "млн оп./день",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 0.1, "max": 1.0, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 1.0, "max": 5.0, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 5.0, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "eco_zone_level",
+      "code": "П. 11",
+      "group": "Экологическая значимость",
+      "name": "Масштаб экологического бедствия / ЧС (1-лок., 2-рег., 3-фед.)",
+      "unit": "уровень (1-3)",
+      "agg": "max",
+      "type": "numeric",
+      "cat3": {"min": 1, "max": 1, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 2, "max": 2, "inclusive_min": true, "inclusive_max": true},
+      "cat1": {"min": 3, "max": null, "inclusive_min": true, "inclusive_max": false}
+    },
+    {
+      "id": "defense_goz_loss_pct",
+      "code": "П. 14",
+      "group": "Оборона, безопасность и правопорядок",
+      "name": "Снижение показателей выполнения государственного оборонного заказа",
+      "unit": "%",
+      "agg": "sum",
+      "type": "numeric",
+      "cat3": {"min": 5, "max": 15, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 15, "max": 30, "inclusive_min": false, "inclusive_max": true},
+      "cat1": {"min": 30, "max": null, "inclusive_min": false, "inclusive_max": false}
+    },
+    {
+      "id": "defense_critical_level",
+      "code": "П. 12-13",
+      "group": "Оборона, безопасность и правопорядок",
+      "name": "Нарушение задач обороны, безопасности и пунктов управления",
+      "unit": "уровень (1-3)",
+      "agg": "max",
+      "type": "numeric",
+      "cat3": {"min": 1, "max": 1, "inclusive_min": true, "inclusive_max": true},
+      "cat2": {"min": 2, "max": 2, "inclusive_min": true, "inclusive_max": true},
+      "cat1": {"min": 3, "max": null, "inclusive_min": true, "inclusive_max": false}
+    }
+  ]
+}
